@@ -34,7 +34,6 @@
     --font-mono: 'JetBrains Mono', monospace;
   }
 
-  /* LIGHT THEME */
   [data-theme="light"] {
     --bg: #ffffff;
     --bg-surface: #f7f8fa;
@@ -90,7 +89,6 @@
   ::selection { background: var(--accent-cyan); color: #000; }
   [data-theme="light"] ::selection { color: #fff; }
 
-  /* Theme transition for common elements */
   nav, .section, .stat-box, .project-card, .stack-card, .exp-item,
   .cs-section-block, .cs-kpi-card, .cs-table th, .cs-table td,
   .cs-code-block, .contact-link, .btn-nav, .focus-item, .about-fact,
@@ -98,7 +96,6 @@
     transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
   }
 
-  /* NAV */
   nav {
     position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
     padding: 0;
@@ -164,7 +161,6 @@
   [data-theme="light"] .btn-nav { background: #fff; color: var(--text-primary); }
   [data-theme="light"] .btn-nav svg { stroke: var(--text-primary); }
 
-  /* THEME TOGGLE */
   .theme-toggle {
     background: transparent;
     border: 1px solid var(--border-hover);
@@ -188,11 +184,9 @@
 
   .menu-toggle { display: none; background: none; border: none; color: var(--text-primary); font-size: 24px; cursor: pointer; }
 
-  /* VIEW MANAGEMENT (SPA ROUTING) */
   .page-view { display: none; opacity: 0; transition: opacity 0.3s ease; }
   .page-view.active { display: block; opacity: 1; }
 
-  /* HERO */
   .hero { padding: 180px 32px 100px; position: relative; z-index: 1; }
   .hero-container { max-width: 1280px; margin: 0 auto; }
 
@@ -236,7 +230,6 @@
   }
   .btn-secondary:hover { border-color: var(--text-secondary); background: var(--bg-surface); }
 
-  /* STATS GRID */
   .hero-stats {
     display: grid; grid-template-columns: repeat(4, 1fr);
     border-top: 1px solid var(--border); border-left: 1px solid var(--border);
@@ -249,7 +242,6 @@
   .stat-heading { font-size: 15px; font-weight: 600; color: var(--text-primary); margin-bottom: 12px; }
   .stat-text { font-size: 14px; color: var(--text-muted); line-height: 1.5; }
 
-  /* SECTIONS */
   section { padding: 100px 32px; position: relative; z-index: 1; border-top: 1px solid var(--border); }
   .section-container { max-width: 1280px; margin: 0 auto; }
 
@@ -260,7 +252,6 @@
   }
   .section-title { font-size: 40px; font-weight: 700; letter-spacing: -1px; margin-bottom: 48px; }
 
-  /* PROJECTS */
   .projects-grid {
     display: grid; grid-template-columns: repeat(2, 1fr);
     border-top: 1px solid var(--border); border-left: 1px solid var(--border);
@@ -287,7 +278,6 @@
   .project-link::after { content: '→'; transition: transform 0.2s; }
   .project-card:hover .project-link::after { transform: translateX(4px); }
 
-  /* FOCUS */
   .focus-section { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
   .focus-left { position: sticky; top: 100px; }
   .focus-left .section-title { margin-bottom: 24px; }
@@ -302,7 +292,6 @@
   }
   .focus-item-title { font-family: var(--font-mono); font-size: 14px; font-weight: 500; color: var(--text-primary); }
 
-  /* STACK */
   .stack-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
   .stack-card { padding: 32px; border: 1px solid var(--border); background: var(--bg-surface); }
   .stack-card h4 { font-size: 16px; font-weight: 600; margin-bottom: 20px; color: var(--text-primary); padding-bottom: 12px; border-bottom: 1px solid var(--border); }
@@ -310,7 +299,6 @@
   .stack-list li { font-family: var(--font-mono); font-size: 13px; color: var(--text-secondary); display: flex; align-items: center; gap: 8px; }
   .stack-list li::before { content: '■'; font-size: 8px; color: var(--accent-cyan); }
 
-  /* EXPERIENCE */
   .exp-list { display: flex; flex-direction: column; }
   .exp-item { display: grid; grid-template-columns: 200px 1fr; gap: 40px; padding: 40px 0; border-bottom: 1px solid var(--border); }
   .exp-item:first-child { border-top: 1px solid var(--border); }
@@ -319,7 +307,6 @@
   .exp-company { font-size: 15px; color: var(--accent-cyan); font-weight: 500; margin-bottom: 16px; }
   .exp-desc { font-size: 15px; color: var(--text-secondary); line-height: 1.6; max-width: 800px; }
 
-  /* CONTACT */
   .contact-section { padding: 100px 32px; border-top: 1px solid var(--border); text-align: center; }
   .contact-title { font-size: 40px; font-weight: 700; margin-bottom: 24px; letter-spacing: -1px; }
   .contact-desc { font-size: 18px; color: var(--text-secondary); margin-bottom: 48px; max-width: 600px; margin-inline: auto; }
@@ -334,7 +321,6 @@
 
   footer { padding: 32px; border-top: 1px solid var(--border); text-align: center; font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); }
 
-  /* ABOUT */
   .about-container { max-width: 1200px; margin: 0 auto; padding: 160px 32px 100px; }
   .about-grid-page { display: grid; grid-template-columns: 450px 1fr; gap: 80px; align-items: start; }
   .about-img-container {
@@ -355,7 +341,6 @@
   .about-fact h4 { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; }
   .about-fact p { font-size: 15px; color: var(--text-primary); margin: 0; line-height: 1.5; }
 
-  /* CASE STUDY */
   .case-study-container { max-width: 1000px; margin: 0 auto; padding-top: 140px; padding-bottom: 100px; }
   .back-btn {
     display: inline-flex; align-items: center; gap: 8px;
@@ -369,7 +354,6 @@
   .cs-title { font-size: 48px; font-weight: 700; line-height: 1.1; letter-spacing: -1.5px; margin-bottom: 24px; }
   .cs-desc { font-size: 18px; color: var(--text-secondary); line-height: 1.7; }
 
-  /* PIPELINE VISUALS */
   .pipeline-block {
     margin-bottom: 60px; padding: 40px;
     background: var(--bg-surface); border: 1px solid var(--border);
@@ -418,7 +402,6 @@
   .info-box-body { font-size: 14px; color: var(--text-secondary); line-height: 1.6; }
   .info-box-body strong { color: var(--text-primary); }
 
-  /* MIGRATION-SPECIFIC */
   .cs-kpi-grid {
     display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
     border-top: 1px solid var(--border); border-left: 1px solid var(--border);
@@ -486,7 +469,6 @@
   }
   .cs-mermaid svg { max-width: 100%; height: auto; }
 
-  /* RESPONSIVE */
   @media (max-width: 1024px) {
     .hero-title { font-size: 48px; }
     .hero-stats { grid-template-columns: repeat(2, 1fr); }
@@ -638,7 +620,7 @@
 
           <div onclick="showPage('case-intentra')" class="project-card">
             <div class="project-meta">
-              <span>ACTIVE · 2024</span>
+              <span>ACTIVE · 2026</span>
               <span>AI PLATFORM</span>
             </div>
             <h3 class="project-name">Intentra — Agentic Infrastructure Orchestration</h3>
@@ -650,7 +632,7 @@
 
           <div onclick="showPage('case-hubspoke')" class="project-card">
             <div class="project-meta">
-              <span>PRODUCTION · 2023</span>
+              <span>PRODUCTION · 2025</span>
               <span>AZURE IAC</span>
             </div>
             <h3 class="project-name">Hub-Spoke Landing Zone - Zero Trust Azure Platform</h3>
@@ -662,7 +644,7 @@
 
           <div onclick="showPage('case-migration')" class="project-card">
             <div class="project-meta">
-              <span>MIGRATION · 2023</span>
+              <span>MIGRATION · 2026</span>
               <span>ENTERPRISE E-COMMERCE</span>
             </div>
             <h3 class="project-name">Enterprise E-Commerce Migration to Azure</h3>
@@ -826,7 +808,7 @@
 
   <footer>
     <div class="section-container">
-      © 2024 SHUBHAM TRIPATHI. ALL RIGHTS RESERVED.
+      © 2026 SHUBHAM TRIPATHI. ALL RIGHTS RESERVED.
     </div>
   </footer>
 </div>
@@ -896,7 +878,7 @@
     <div class="back-btn" onclick="showPage('home')">← Back to Home</div>
 
     <div class="cs-header">
-      <div class="cs-meta">CASE STUDY · AI PLATFORM · 2024</div>
+      <div class="cs-meta">CASE STUDY · AI PLATFORM · 2026</div>
       <h1 class="cs-title">Intentra — Agentic Infrastructure Orchestration</h1>
       <p class="cs-desc">A conceptual enterprise platform simplifying multi-cloud Landing Zones through modular Terraform, governed 33-stage CI/CD pipelines, and agentic AI workflows for infrastructure planning and validation.</p>
     </div>
@@ -976,7 +958,7 @@
     <div class="back-btn" onclick="showPage('home')">← Back to Home</div>
 
     <div class="cs-header">
-      <div class="cs-meta">CASE STUDY · AZURE IAC · 2023</div>
+      <div class="cs-meta">CASE STUDY · AZURE IAC · 2025</div>
       <h1 class="cs-title">Hub-Spoke Landing Zone - Zero Trust Azure Platform</h1>
       <p class="cs-desc">A production-grade Azure platform hosting monolithic workloads on a secure, observable Hub-Spoke network. Engineered entirely in Terraform with strict NSG segmentation and WAF-protected ingress.</p>
     </div>
@@ -1100,7 +1082,7 @@
     <div class="back-btn" onclick="showPage('home')">← Back to Home</div>
 
     <div class="cs-header">
-      <div class="cs-meta">CASE STUDY · ENTERPRISE MIGRATION · 2023</div>
+      <div class="cs-meta">CASE STUDY · ENTERPRISE MIGRATION · 2026</div>
       <h1 class="cs-title">Enterprise E-Commerce Migration to Azure</h1>
       <p class="cs-desc">High-scale 3-tier storefront migration to Azure Hub-and-Spoke architecture. All East-West traffic inspected via Azure Firewall Premium, databases isolated via Private Endpoints, with OPA Rego guardrails and a full cutover runbook.</p>
     </div>
