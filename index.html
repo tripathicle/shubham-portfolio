@@ -613,7 +613,7 @@
 
     <section id="projects">
       <div class="section-container">
-        <div class="section-eyebrow">CASE STUDIES / 04</div>
+        <div class="section-eyebrow">CASE STUDIES / 05</div>
         <h2 class="section-title">Featured work</h2>
 
         <div class="projects-grid">
@@ -650,6 +650,18 @@
             <h3 class="project-name">Enterprise E-Commerce Migration to Azure</h3>
             <p class="project-desc">
               High-scale 3-tier storefront migration to a Hub-and-Spoke topology with Azure Firewall Premium, SQL MI, and OPA Rego guardrails. 46.8% cost reduction with 99.99% SLA and 15-min cross-region RTO.
+            </p>
+            <div class="project-link">View case study</div>
+          </div>
+
+          <div onclick="showPage('case-secrets')" class="project-card">
+            <div class="project-meta">
+              <span>PRODUCTION · 2026</span>
+              <span>AZURE AUTOMATION</span>
+            </div>
+            <h3 class="project-name">Azure Secrets Automation — Expiry Monitoring & Rotation</h3>
+            <p class="project-desc">
+              Replaced manual Excel tracking of ~500 Azure service principal secrets with a Graph-based automated expiry monitor. Multi-stage alerts at 15/7/2 days, single-ticket dedup, and optional Key Vault-backed auto-rotation.
             </p>
             <div class="project-link">View case study</div>
           </div>
@@ -1076,6 +1088,240 @@
   </div>
 </div>
 
+<!-- SECRETS AUTOMATION (NEW) -->
+<div id="page-case-secrets" class="page-view">
+  <div class="case-study-container">
+    <div class="back-btn" onclick="showPage('home')">← Back to Home</div>
+
+    <div class="cs-header">
+      <div class="cs-meta">CASE STUDY · AZURE AUTOMATION · 2026</div>
+      <h1 class="cs-title">Azure Secrets Automation — Expiry Monitoring &amp; Rotation</h1>
+      <p class="cs-desc">Replaced manual Excel tracking of ~500 Azure service principal secrets with a Graph-based automated expiry monitor. Multi-stage alerts at 15/7/2 days, single-ticket deduplication, and optional Key Vault-backed auto-rotation — all running on a daily scheduled Python job.</p>
+    </div>
+
+    <div class="cs-kpi-grid">
+      <div class="cs-kpi-card">
+        <div class="cs-kpi-val">~500</div>
+        <div class="cs-kpi-label">Secrets Monitored<br>(vs. manual Excel)</div>
+      </div>
+      <div class="cs-kpi-card">
+        <div class="cs-kpi-val">15/7/2</div>
+        <div class="cs-kpi-label">Alert Thresholds<br>Day-Based Escalation</div>
+      </div>
+      <div class="cs-kpi-card">
+        <div class="cs-kpi-val">0</div>
+        <div class="cs-kpi-label">Duplicate Tickets<br>State-Store Dedup</div>
+      </div>
+      <div class="cs-kpi-card">
+        <div class="cs-kpi-val">100%</div>
+        <div class="cs-kpi-label">Automated Discovery<br>Microsoft Graph API</div>
+      </div>
+    </div>
+
+    <div class="cs-section-block">
+      <div class="cs-section-title"><span>01</span>The Problem</div>
+      <p class="cs-section-desc">The organization maintained approximately 500 Azure service principal secrets whose expiry dates were tracked manually in Excel. There was no single source of truth, ownership was unclear, and duplicate tickets were common across teams.</p>
+      <table class="cs-table">
+        <tr>
+          <th>Pain Point</th>
+          <th>Business Impact</th>
+        </tr>
+        <tr>
+          <td><strong>Manual Excel Tracking</strong></td>
+          <td>Missed expiries caused app/service downtime and last-minute firefighting.</td>
+        </tr>
+        <tr>
+          <td><strong>No Single Source of Truth</strong></td>
+          <td>Owners were unclear, and the same expiring secret was reported multiple times.</td>
+        </tr>
+        <tr>
+          <td><strong>Security Risk</strong></td>
+          <td>Expired or stale credentials became a compliance and audit gap.</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="cs-section-block">
+      <div class="cs-section-title"><span>02</span>The Solution</div>
+      <p class="cs-section-desc">An automated system that discovers secrets directly from Azure (no Excel), sends tiered alerts at 15/7/2 days before expiry, creates exactly one ticket per expiring secret, and optionally rotates secrets into Key Vault with success confirmation.</p>
+      <div class="cs-mermaid">
+        <div class="mermaid">
+graph LR
+    A[Daily Scheduler<br>Azure Function / GH Actions] --> B[Discover Secrets<br>Microsoft Graph API]
+    B --> C[Filter: Expiring ≤ 15d]
+    C --> D[Threshold Engine<br>15 / 7 / 2 days]
+    D --> E[Dedup Check<br>State Store UID]
+    E --> F[Create Single Ticket<br>ServiceNow / Jira / GH]
+    E --> G[Notify Owners<br>Teams / Email]
+    F --> H[Optional Rotation<br>Key Vault Store]
+    G --> H
+    H --> I[Success Confirmation<br>No Secret Value Sent]
+        </div>
+      </div>
+    </div>
+
+    <div class="cs-section-block">
+      <div class="cs-section-title"><span>03</span>End-to-End Flow</div>
+      <p class="cs-section-desc">How the system runs, from scheduled trigger to optional rotation.</p>
+      <table class="cs-table">
+        <tr>
+          <th>Step</th>
+          <th>Component</th>
+          <th>What It Does</th>
+        </tr>
+        <tr>
+          <td>1. Schedule</td>
+          <td><strong>Azure Function / GitHub Actions</strong></td>
+          <td>Runs daily at 06:00 UTC via <code>python run.py</code>.</td>
+        </tr>
+        <tr>
+          <td>2. Discover</td>
+          <td><strong>src/azure_graph.py</strong></td>
+          <td>Calls Microsoft Graph <code>/applications</code> and <code>/servicePrincipals</code> for <code>passwordCredentials</code> (secret ID, expiry) and owner lookup (name/email).</td>
+        </tr>
+        <tr>
+          <td>3. Filter</td>
+          <td><strong>src/main.py</strong></td>
+          <td>Identifies which secrets expire within 15 days.</td>
+        </tr>
+        <tr>
+          <td>4. Threshold Logic</td>
+          <td><strong>src/models.py</strong></td>
+          <td>Decides which alert tier (15 / 7 / 2 days) fires; includes catch-up logic for missed runs.</td>
+        </tr>
+        <tr>
+          <td>5. Ticket</td>
+          <td><strong>src/ticketing.py</strong></td>
+          <td>Creates a ticket via ServiceNow, Jira, GitHub, or local adapter.</td>
+        </tr>
+        <tr>
+          <td>6. Dedup</td>
+          <td><strong>src/state_store.py</strong></td>
+          <td>Persists UID (<code>source:objectId:keyId</code>) in SQLite / Azure Table so the same secret doesn't re-trigger tickets or notifications.</td>
+        </tr>
+        <tr>
+          <td>7. Notify</td>
+          <td><strong>src/notifier.py</strong></td>
+          <td>Sends Teams webhook / email with app name, secret ID, expiry date, and owner.</td>
+        </tr>
+        <tr>
+          <td>8. Rotate (opt-in)</td>
+          <td><strong>src/rotation.py</strong></td>
+          <td>Creates a new secret, stores it in Key Vault, and sends a "rotated successfully" message. <strong>Secret value is never included in any notification.</strong></td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="cs-section-block">
+      <div class="cs-section-title"><span>04</span>Codebase Map</div>
+      <p class="cs-section-desc">Modular Python package with clear separation of concerns.</p>
+      <table class="cs-table">
+        <tr>
+          <th>File / Folder</th>
+          <th>Responsibility</th>
+        </tr>
+        <tr>
+          <td><strong>src/azure_graph.py</strong></td>
+          <td>Graph API integration, pagination, secret fetch, owner lookup.</td>
+        </tr>
+        <tr>
+          <td><strong>src/models.py</strong></td>
+          <td>Data models and 15/7/2 threshold logic.</td>
+        </tr>
+        <tr>
+          <td><strong>src/state_store.py</strong></td>
+          <td>Deduplication state — SQLite locally, Azure Table in production.</td>
+        </tr>
+        <tr>
+          <td><strong>src/notifier.py</strong></td>
+          <td>Teams / email alerting plus rotation success notifications.</td>
+        </tr>
+        <tr>
+          <td><strong>src/ticketing.py</strong></td>
+          <td>ServiceNow, GitHub, Azure DevOps, Jira, and local adapters.</td>
+        </tr>
+        <tr>
+          <td><strong>src/rotation.py</strong></td>
+          <td>Auto-rotation with Key Vault storage.</td>
+        </tr>
+        <tr>
+          <td><strong>src/main.py / run.py</strong></td>
+          <td>Orchestration entry points.</td>
+        </tr>
+        <tr>
+          <td><strong>azure_function/</strong></td>
+          <td>Timer-trigger deployment package.</td>
+        </tr>
+        <tr>
+          <td><strong>config.yaml, .env.example</strong></td>
+          <td>Configuration and environment template.</td>
+        </tr>
+        <tr>
+          <td><strong>tests/</strong></td>
+          <td>8 pytest tests covering core logic.</td>
+        </tr>
+        <tr>
+          <td><strong>README / DEPLOYMENT / DOCUMENTATION</strong></td>
+          <td>Full project documentation.</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="cs-section-block">
+      <div class="cs-section-title"><span>05</span>Demo Proof</div>
+      <p class="cs-section-desc">Verified behavior through safe dry-run and idempotency tests.</p>
+      <div class="cs-code-block"><span class="cmt"># Safe preview — no real tickets or notifications</span>
+$ python run.py --mock --dry-run
+
+<span class="cmt"># Mock run — creates tickets locally</span>
+$ python run.py --mock
+<span class="str">→ tickets written to data/tickets.json</span>
+
+<span class="cmt"># Re-run — dedup proves single ticket per secret</span>
+$ python run.py --mock
+<span class="str">→ tickets raised this run: 0</span></div>
+    </div>
+
+    <div class="cs-section-block">
+      <div class="cs-section-title"><span>06</span>Production Deployment</div>
+      <p class="cs-section-desc">Steps to move from local mock to live production.</p>
+      <table class="cs-table">
+        <tr>
+          <th>Area</th>
+          <th>Required Configuration</th>
+        </tr>
+        <tr>
+          <td>Compute</td>
+          <td>Deploy as Azure Function (timer trigger) with environment variables set.</td>
+        </tr>
+        <tr>
+          <td>State Backend</td>
+          <td>Set <code>state.backend: azure_table</code> for durable dedup in production.</td>
+        </tr>
+        <tr>
+          <td>Integrations</td>
+          <td>Configure ServiceNow / Teams credentials and webhook URLs.</td>
+        </tr>
+        <tr>
+          <td>Graph Permissions</td>
+          <td><code>Application.Read.All</code> and <code>Directory.Read.All</code>; add <code>Application.ReadWrite.All</code> only for rotation.</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="info-box">
+      <div class="info-box-title">One-Line Summary</div>
+      <div class="info-box-body">
+        Replaced a manual Excel tracking process with a Graph-based automated expiry monitor that alerts at 15/7/2 days, creates a single deduplicated ticket per secret, and — optionally — rotates the secret into Key Vault while sending a success confirmation that never exposes the secret value.
+      </div>
+    </div>
+
+    <div style="margin-top: 40px;">
+      <a href="https://github.com/tripathicle/Azure-Secrates-Automation" target="_blank" class="btn-primary">View Code on GitHub</a>
+    </div>
+  </div>
+</div>
+
 <!-- MIGRATION -->
 <div id="page-case-migration" class="page-view">
   <div class="case-study-container">
@@ -1369,9 +1615,10 @@ graph TD
 
     document.querySelector('.nav-links').classList.remove('open');
 
-    if (pageId === 'case-migration') {
+    // Render Mermaid for pages that use it
+    if (pageId === 'case-migration' || pageId === 'case-secrets') {
       setTimeout(() => {
-        document.querySelectorAll('#page-case-migration .mermaid').forEach(el => {
+        document.querySelectorAll('#page-' + pageId + ' .mermaid').forEach(el => {
           if (!el.getAttribute('data-processed')) {
             mermaid.init(undefined, el);
           }
@@ -1422,6 +1669,11 @@ graph TD
 
     if (document.getElementById('page-case-migration').classList.contains('active')) {
       document.querySelectorAll('#page-case-migration .mermaid').forEach(el => {
+        mermaid.init(undefined, el);
+      });
+    }
+    if (document.getElementById('page-case-secrets').classList.contains('active')) {
+      document.querySelectorAll('#page-case-secrets .mermaid').forEach(el => {
         mermaid.init(undefined, el);
       });
     }
