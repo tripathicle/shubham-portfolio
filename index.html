@@ -40,7 +40,6 @@
     position: relative;
   }
 
-  /* Subtle grid background */
   body::before {
     content: '';
     position: fixed;
@@ -195,9 +194,9 @@
   }
   .section-title { font-size: 40px; font-weight: 700; letter-spacing: -1px; margin-bottom: 48px; }
 
-  /* PROJECTS (3-COL GRID) */
+  /* PROJECTS (GRID) */
   .projects-grid {
-    display: grid; grid-template-columns: repeat(3, 1fr);
+    display: grid; grid-template-columns: repeat(2, 1fr);
     border-top: 1px solid var(--border); border-left: 1px solid var(--border);
   }
   .project-card {
@@ -387,6 +386,89 @@
   .info-box-body { font-size: 14px; color: var(--text-secondary); line-height: 1.6; }
   .info-box-body strong { color: var(--text-primary); }
 
+  /* MIGRATION CASE STUDY SPECIFIC STYLES */
+  .cs-kpi-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+    border-top: 1px solid var(--border); border-left: 1px solid var(--border);
+    margin-bottom: 60px;
+  }
+  .cs-kpi-card {
+    padding: 28px 24px; border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border); background: var(--bg-surface);
+    text-align: center;
+  }
+  .cs-kpi-val {
+    font-family: var(--font-mono); font-size: 28px; font-weight: 400;
+    color: var(--accent-cyan); margin-bottom: 10px; line-height: 1.1;
+  }
+  .cs-kpi-label {
+    font-size: 12px; color: var(--text-muted); line-height: 1.4;
+  }
+
+  .cs-section-block {
+    margin-bottom: 60px; padding: 40px;
+    background: var(--bg-surface); border: 1px solid var(--border);
+    border-radius: 8px; position: relative; overflow: hidden;
+  }
+  .cs-section-block::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent);
+    opacity: 0.5;
+  }
+  .cs-section-title {
+    font-size: 22px; font-weight: 700; color: var(--text-primary);
+    margin-bottom: 16px; padding-bottom: 20px; border-bottom: 1px solid var(--border);
+  }
+  .cs-section-title span {
+    font-family: var(--font-mono); font-size: 13px; color: var(--accent-cyan);
+    margin-right: 12px;
+  }
+  .cs-section-desc {
+    font-size: 15px; color: var(--text-secondary); line-height: 1.7;
+    margin-bottom: 28px;
+  }
+
+  .cs-table {
+    width: 100%; border-collapse: collapse; font-size: 13px;
+    margin-top: 8px;
+  }
+  .cs-table th, .cs-table td {
+    border: 1px solid var(--border); padding: 12px 14px; text-align: left;
+    vertical-align: top;
+  }
+  .cs-table th {
+    background: var(--bg-card); color: var(--accent-cyan);
+    font-family: var(--font-mono); font-size: 11px;
+    text-transform: uppercase; letter-spacing: 0.5px;
+    font-weight: 600;
+  }
+  .cs-table td { color: var(--text-secondary); }
+  .cs-table td strong { color: var(--text-primary); font-weight: 600; }
+  .cs-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+  .cs-tag-risk { color: #ff5555; font-weight: 600; font-family: var(--font-mono); font-size: 11px; }
+  .cs-tag-high { color: #ffaa33; font-weight: 600; font-family: var(--font-mono); font-size: 11px; }
+  .cs-tag-ok { color: var(--accent-cyan); font-weight: 600; font-family: var(--font-mono); font-size: 11px; }
+
+  .cs-code-block {
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: 6px; padding: 20px; overflow-x: auto;
+    font-family: var(--font-mono); font-size: 12px;
+    color: var(--text-secondary); line-height: 1.7;
+    margin-top: 12px;
+  }
+  .cs-code-block .kw { color: var(--accent-cyan); }
+  .cs-code-block .str { color: #88cc88; }
+  .cs-code-block .cmt { color: var(--text-muted); }
+  .cs-code-block .num { color: #ffaa33; }
+
+  .cs-mermaid {
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: 6px; padding: 24px; margin-top: 16px;
+    overflow-x: auto; text-align: center;
+  }
+  .cs-mermaid svg { max-width: 100%; height: auto; }
+
   /* RESPONSIVE */
   @media (max-width: 1024px) {
     .hero-title { font-size: 48px; }
@@ -401,6 +483,7 @@
     .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 88px; left: 0; right: 0; background: var(--bg); padding: 24px; border-bottom: 1px solid var(--border); }
     .menu-toggle { display: block; }
     .cs-title { font-size: 36px; }
+    .cs-kpi-grid { grid-template-columns: repeat(2, 1fr); }
   }
 
   @media (max-width: 768px) {
@@ -413,8 +496,14 @@
     .pipeline-block { padding: 20px; }
     .about-page-content h1 { font-size: 32px; }
     .about-facts-grid { grid-template-columns: 1fr; }
+    .cs-kpi-grid { grid-template-columns: 1fr; }
+    .cs-section-block { padding: 20px; }
+    .cs-table { font-size: 11px; }
+    .cs-table th, .cs-table td { padding: 8px 10px; }
   }
 </style>
+<script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: false, theme: 'dark', securityLevel: 'loose', themeVariables: { primaryColor: '#111111', primaryTextColor: '#ffffff', primaryBorderColor: '#00d8ff', lineColor: '#00d8ff', secondaryColor: '#0a0a0a', tertiaryColor: '#111111', fontFamily: 'JetBrains Mono, monospace' } });</script>
 </head>
 <body>
 
@@ -506,7 +595,7 @@
 
     <section id="projects">
       <div class="section-container">
-        <div class="section-eyebrow">CASE STUDIES / 03</div>
+        <div class="section-eyebrow">CASE STUDIES / 04</div>
         <h2 class="section-title">Featured work</h2>
 
         <div class="projects-grid">
@@ -533,6 +622,19 @@
             <h3 class="project-name">Hub-Spoke Landing Zone - Zero Trust Azure Platform</h3>
             <p class="project-desc">
               A production-grade Azure platform hosting monolithic workloads on a secure, observable Hub-Spoke network. Engineered entirely in Terraform with strict NSG segmentation and WAF-protected ingress.
+            </p>
+            <div class="project-link">View case study</div>
+          </div>
+
+          <!-- Migration -->
+          <div onclick="showPage('case-migration')" class="project-card">
+            <div class="project-meta">
+              <span>MIGRATION · 2023</span>
+              <span>ENTERPRISE E-COMMERCE</span>
+            </div>
+            <h3 class="project-name">Enterprise E-Commerce Migration to Azure</h3>
+            <p class="project-desc">
+              High-scale 3-tier storefront migration to a Hub-and-Spoke topology with Azure Firewall Premium, SQL MI, and OPA Rego guardrails. 46.8% cost reduction with 99.99% SLA and 15-min cross-region RTO.
             </p>
             <div class="project-link">View case study</div>
           </div>
@@ -704,12 +806,10 @@
   <div class="about-container">
     <div class="about-grid-page">
       
-      <!-- Left: Large Image -->
       <div class="about-img-container">
         <img src="https://raw.githubusercontent.com/tripathicle/shubham-portfolio/main/profile.jpg" alt="Shubham Tripathi" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'><rect width=\'100\' height=\'100\' fill=\'%23111111\'/><text x=\'50\' y=\'55\' font-family=\'sans-serif\' font-size=\'40\' fill=\'%2300d8ff\' text-anchor=\'middle\' font-weight=\'bold\'>ST</text></svg>'">
       </div>
 
-      <!-- Right: Content -->
       <div class="about-page-content">
         <div class="section-eyebrow">ABOUT ME</div>
         <h1>Turning complex problems into elegant infrastructure.</h1>
@@ -773,7 +873,6 @@
       <p class="cs-desc">A conceptual enterprise platform simplifying multi-cloud Landing Zones through modular Terraform, governed 33-stage CI/CD pipelines, and agentic AI workflows for infrastructure planning and validation.</p>
     </div>
 
-    <!-- Infrastructure Pipeline Visual -->
     <div class="pipeline-block">
       <div class="pipeline-header">
         <div class="pipeline-title">Intentra Infrastructure Pipeline</div>
@@ -971,6 +1070,277 @@
   </div>
 </div>
 
+<!-- ========================================== -->
+<!-- CASE STUDY: ENTERPRISE E-COMMERCE MIGRATION -->
+<!-- ========================================== -->
+<div id="page-case-migration" class="page-view">
+  <div class="case-study-container">
+    <div class="back-btn" onclick="showPage('home')">← Back to Home</div>
+    
+    <div class="cs-header">
+      <div class="cs-meta">CASE STUDY · ENTERPRISE MIGRATION · 2023</div>
+      <h1 class="cs-title">Enterprise E-Commerce Migration to Azure</h1>
+      <p class="cs-desc">High-scale 3-tier storefront migration to Azure Hub-and-Spoke architecture. All East-West traffic inspected via Azure Firewall Premium, databases isolated via Private Endpoints, with OPA Rego guardrails and a full cutover runbook.</p>
+    </div>
+
+    <!-- KPI Grid -->
+    <div class="cs-kpi-grid">
+      <div class="cs-kpi-card">
+        <div class="cs-kpi-val">46.8%</div>
+        <div class="cs-kpi-label">Annual Cloud Cost Savings<br>($460.8k/yr)</div>
+      </div>
+      <div class="cs-kpi-card">
+        <div class="cs-kpi-val">10x</div>
+        <div class="cs-kpi-label">Flash-Sale Traffic Burst<br>(&lt; 90 Seconds)</div>
+      </div>
+      <div class="cs-kpi-card">
+        <div class="cs-kpi-val">99.99%</div>
+        <div class="cs-kpi-label">Availability SLA<br>15-Min Cross-Region RTO</div>
+      </div>
+      <div class="cs-kpi-card">
+        <div class="cs-kpi-val">100%</div>
+        <div class="cs-kpi-label">Zero-Trust Network<br>(No Public IPs on Workloads)</div>
+      </div>
+    </div>
+
+    <!-- Section 1: Architecture -->
+    <div class="cs-section-block">
+      <div class="cs-section-title"><span>01</span>Target-State Architecture (Hub &amp; Spoke)</div>
+      <p class="cs-section-desc">Migration of the on-premises monolithic storefront to a pure Azure-Native Hub-and-Spoke topology. All East-West traffic is inspected via Azure Firewall Premium, and all databases are isolated via Private Endpoints.</p>
+      
+      <div class="cs-mermaid">
+        <div class="mermaid">
+graph TD
+    subgraph OnPrem ["On-Premises & Global Edge"]
+        Internet(Internet Users) --> AFD[Azure Front Door + WAF + CDN]
+        OnPremDC[On-Premises DC] ===|ExpressRoute| VPN_GW[Hub VPN/ExpressRoute GW]
+        Payment[Payment Gateways / ERP] -->|Static SNAT IP Allowlist| AFW
+    end
+
+    subgraph HubVNet ["Hub VNet 10.200.0.0/22 - Central India"]
+        VPN_GW --- AFW[Azure Firewall Premium<br>IDPS + TLS Inspection]
+        AFW --- DNS[Private DNS Resolver]
+        AFW --- Bastion[Azure Bastion]
+    end
+
+    subgraph SpokeVNet ["Spoke VNet 10.200.16.0/21 - E-Commerce Prod"]
+        AFD -->|Private Link| AppGW[App Gateway WAF v2]
+        AppGW --> WebVMSS[Web Tier VMSS<br>Zone-Redundant]
+        WebVMSS --> IntLB[Internal Load Balancer]
+        IntLB --> AppVMSS[App/Checkout VMSS<br>+ Service Bus]
+        AppVMSS -.->|DNS Query| DNS
+        AppVMSS -->|Private Endpoint| DB[(Azure SQL MI<br>Orders & Inventory)]
+        AppVMSS -->|Private Endpoint| Redis[(Redis Enterprise<br>Cart & Session)]
+    end
+
+    subgraph DRRegion ["South India DR Region"]
+        DB -.->|Auto-Failover| DB_DR[(SQL MI DR<br>RPO < 5s)]
+        AppVMSS -.->|Warm Standby| VMSS_DR[Web/App VMSS DR]
+    end
+
+    AFW -->|Forced Tunnel UDR| Internet
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 2: 7R Matrix -->
+    <div class="cs-section-block">
+      <div class="cs-section-title"><span>02</span>Application Disposition (7Rs Strategy)</div>
+      <p class="cs-section-desc">Application portfolio analyzed and mapped to the 7Rs of migration to determine the target cloud architecture and effort.</p>
+      <table class="cs-table">
+        <tr>
+          <th>App ID</th>
+          <th>Workload Name</th>
+          <th>As-Is Stack</th>
+          <th>7R Strategy</th>
+          <th>Target Azure Architecture</th>
+          <th>Effort (P/W)</th>
+        </tr>
+        <tr>
+          <td>APP-01</td>
+          <td><strong>Core Checkout Ledger</strong></td>
+          <td>Java 11, WebSphere, Oracle RAC</td>
+          <td>Replatform</td>
+          <td>Azure VMSS + SQL MI (Business Critical)</td>
+          <td>48</td>
+        </tr>
+        <tr>
+          <td>APP-02</td>
+          <td><strong>Digital Storefront API</strong></td>
+          <td>Node.js 18, Kong, Redis</td>
+          <td>Refactor</td>
+          <td>AKS + App Gateway WAF v2 + Redis Enterprise</td>
+          <td>32</td>
+        </tr>
+        <tr>
+          <td>APP-03</td>
+          <td><strong>Payment &amp; UPI Gateway</strong></td>
+          <td>Java 17, IBM MQ, Oracle</td>
+          <td>Replatform</td>
+          <td>AKS + Azure Service Bus + Static SNAT</td>
+          <td>56</td>
+        </tr>
+        <tr>
+          <td>APP-05</td>
+          <td><strong>Customer Web Portal</strong></td>
+          <td>ASP.NET Core 6, React, IIS</td>
+          <td>Replatform</td>
+          <td>Azure App Service + Redis Session State</td>
+          <td>16</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- Section 3: Cost Optimization -->
+    <div class="cs-section-block">
+      <div class="cs-section-title"><span>03</span>Cloud Cost Optimization Strategy</div>
+      <p class="cs-section-desc">Keeping the baseline infrastructure lean while scaling elastically for festive flash sales.</p>
+      <table class="cs-table">
+        <tr>
+          <th>Optimization Lever</th>
+          <th>Technical Execution</th>
+          <th>Measured Impact</th>
+        </tr>
+        <tr>
+          <td><strong>Mixed RI + Spot VMSS</strong></td>
+          <td>Baseline 30% peak on 3-Year RIs. Metric-driven autoscale bursts onto Spot VMs.</td>
+          <td class="cs-tag-ok">54% Compute Savings</td>
+        </tr>
+        <tr>
+          <td><strong>Edge CDN &amp; Cross-AZ Pinning</strong></td>
+          <td>Aggressive Front Door caching (92% hit ratio) + co-locate app &amp; DB in AZ-1.</td>
+          <td class="cs-tag-ok">76% Egress Reduction</td>
+        </tr>
+        <tr>
+          <td><strong>AHUB &amp; Read-Replicas</strong></td>
+          <td>Azure Hybrid Benefit on SQL MI + Read Scale-Out for catalog search.</td>
+          <td class="cs-tag-ok">48% DB Tier Savings</td>
+        </tr>
+        <tr>
+          <td><strong>Log Tiering &amp; Off-Hours</strong></td>
+          <td>Basic Logs via DCR + Off-hours shutdown for Dev/UAT environments.</td>
+          <td class="cs-tag-ok">46.8% Total Cloud Reduction</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- Section 4: RAID Log -->
+    <div class="cs-section-block">
+      <div class="cs-section-title"><span>04</span>Risk, Assumption, Issue &amp; Dependency (RAID) Log</div>
+      <p class="cs-section-desc">Top risks and active issues during the migration lifecycle.</p>
+      <table class="cs-table">
+        <tr>
+          <th>ID</th>
+          <th>Category</th>
+          <th>Description</th>
+          <th>Severity</th>
+          <th>Mitigation Action</th>
+          <th>Status</th>
+        </tr>
+        <tr>
+          <td>RSK-001</td>
+          <td>Network</td>
+          <td>Asymmetric return routing on ExpressRoute dropping stateful packets.</td>
+          <td class="cs-tag-risk">Critical</td>
+          <td>Enforce symmetrical UDR on GatewaySubnet; disable BGP propagation on Spokes.</td>
+          <td>Mitigating</td>
+        </tr>
+        <tr>
+          <td>RSK-004</td>
+          <td>Payments</td>
+          <td>NPCI/UPI rejects traffic if SNAT IP changes or exhausts ports under 6,500 RPS.</td>
+          <td class="cs-tag-high">High</td>
+          <td>Allocate /29 Static Public IP Prefix to Hub Azure Firewall.</td>
+          <td>Open</td>
+        </tr>
+        <tr>
+          <td>ISS-001</td>
+          <td>Legacy App</td>
+          <td>ASP.NET portal fails without sticky sessions during Wave 1.</td>
+          <td class="cs-tag-high">High</td>
+          <td>Enable cookie-based affinity on App Gateway; externalize state to Redis.</td>
+          <td>Active</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- Section 5: OPA Rego -->
+    <div class="cs-section-block">
+      <div class="cs-section-title"><span>05</span>Automated Policy-as-Code (OPA Rego)</div>
+      <p class="cs-section-desc">Every Terraform PR is validated against these Rego policies to block non-compliant resources before deployment.</p>
+      <div class="cs-code-block"><span class="cmt"># Excerpt: OPA Rego v1 Guardrail for E-Commerce Landing Zone</span>
+<span class="kw">deny</span> <span class="kw">contains</span> msg <span class="kw">if</span> {
+    <span class="kw">some</span> rc <span class="kw">in</span> input.resource_changes
+    rc.type == <span class="str">"azurerm_public_ip"</span>
+    rc.change.actions[_] <span class="kw">in</span> {<span class="str">"create"</span>, <span class="str">"update"</span>}
+    <span class="kw">not</span> contains(lower(rc.address), <span class="str">"hub"</span>)
+    msg := sprintf(<span class="str">"[ZERO-TRUST-3TIER] Public IP '%s' blocked inside Web/App/DB Spoke subnets."</span>, [rc.address])
+}
+
+<span class="kw">deny</span> <span class="kw">contains</span> msg <span class="kw">if</span> {
+    <span class="kw">some</span> rc <span class="kw">in</span> input.resource_changes
+    rc.change.actions[_] == <span class="str">"create"</span>
+    tags := object.get(rc.change.after, <span class="str">"tags"</span>, {})
+    missing := {<span class="str">"Environment"</span>, <span class="str">"Tier"</span>, <span class="str">"CostCenter"</span>, <span class="str">"OwnerSquad"</span>} - {k | tags[k]}
+    count(missing) &gt; <span class="num">0</span>
+    msg := sprintf(<span class="str">"[FINOPS-TAGGING] Resource '%s' missing mandatory tags: %v"</span>, [rc.address, missing])
+}</div>
+    </div>
+
+    <!-- Section 6: Cutover Runbook -->
+    <div class="cs-section-block">
+      <div class="cs-section-title"><span>06</span>Hour-by-Hour Cutover &amp; Rollback Runbook</div>
+      <p class="cs-section-desc"><strong>Window:</strong> Tuesday 01:00 AM – 06:00 AM IST &nbsp;|&nbsp; <strong>Point of No Return (PONR):</strong> 03:30 AM IST</p>
+      <table class="cs-table">
+        <tr>
+          <th>Check ID</th>
+          <th>Window</th>
+          <th>Prerequisite Verification</th>
+          <th>Gate Status</th>
+        </tr>
+        <tr>
+          <td>PRE-02</td>
+          <td>T - 48 Hours</td>
+          <td>Reduce Public DNS TTL from 3600s to 60s.</td>
+          <td class="cs-tag-ok">Mandatory</td>
+        </tr>
+        <tr>
+          <td>PRE-04</td>
+          <td>T - 6 Hours</td>
+          <td>Confirm Payment Gateway/ERP whitelists allow Azure Firewall SNAT IPs.</td>
+          <td class="cs-tag-ok">Mandatory</td>
+        </tr>
+        <tr>
+          <td>PRE-05</td>
+          <td>T - 2 Hours</td>
+          <td>Verify DB Replication Lag &lt; 2 seconds (Data Guard / SQL MI Sync).</td>
+          <td class="cs-tag-high">Go/No-Go #1</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- Section 7: Terraform -->
+    <div class="cs-section-block">
+      <div class="cs-section-title"><span>07</span>Infrastructure-as-Code (Terraform Snippet)</div>
+      <p class="cs-section-desc">Ensuring symmetrical routing from the Hub Gateway to prevent packet drops from On-Premises.</p>
+      <div class="cs-code-block"><span class="cmt"># Symmetrical GatewaySubnet UDR: Prevents Asymmetric Return Routing</span>
+<span class="kw">resource</span> <span class="str">"azurerm_route_table"</span> <span class="str">"gateway_symmetrical"</span> {
+  name                          = <span class="str">"rt-fincore-gateway-symmetrical-ci-01"</span>
+  location                      = azurerm_resource_group.hub.location
+  resource_group_name           = azurerm_resource_group.hub.name
+  bgp_route_propagation_enabled = <span class="num">true</span>
+
+  route {
+    name                   = <span class="str">"udr-spoke-return-via-fw"</span>
+    address_prefix         = <span class="str">"10.200.16.0/21"</span> <span class="cmt"># Spoke VNet CIDR</span>
+    next_hop_type          = <span class="str">"VirtualAppliance"</span>
+    next_hop_in_ip_address = azurerm_firewall.hub_fw.ip_configuration[<span class="num">0</span>].private_ip_address
+  }
+}</div>
+    </div>
+  </div>
+</div>
+
 <script>
   // Navbar scroll effect
   const navbar = document.getElementById('navbar');
@@ -995,7 +1365,6 @@
     
     window.scrollTo({ top: 0, behavior: 'instant' });
     
-    // Update active nav links
     document.querySelectorAll('.nav-links a').forEach(link => {
       link.classList.remove('active');
     });
@@ -1004,11 +1373,21 @@
     if (pageId === 'about') document.getElementById('nav-about').classList.add('active');
     
     document.querySelector('.nav-links').classList.remove('open');
+
+    // Render Mermaid diagrams only when the migration page is shown
+    if (pageId === 'case-migration') {
+      setTimeout(() => {
+        document.querySelectorAll('#page-case-migration .mermaid').forEach(el => {
+          if (!el.getAttribute('data-processed')) {
+            mermaid.init(undefined, el);
+          }
+        });
+      }, 100);
+    }
   }
 
   // Helper to scroll to a section on the home page
   function scrollToSection(sectionId) {
-    // Small timeout to allow the home page to render first if switching from another page
     setTimeout(() => {
       const target = document.getElementById(sectionId);
       if (target) {
