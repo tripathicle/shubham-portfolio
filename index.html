@@ -1615,7 +1615,6 @@ graph TD
 
     document.querySelector('.nav-links').classList.remove('open');
 
-    // Render Mermaid for pages that use it
     if (pageId === 'case-migration' || pageId === 'case-secrets') {
       setTimeout(() => {
         document.querySelectorAll('#page-' + pageId + ' .mermaid').forEach(el => {
