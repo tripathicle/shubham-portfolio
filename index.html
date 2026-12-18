@@ -92,7 +92,10 @@
   nav, .section, .stat-box, .project-card, .stack-card, .exp-item,
   .cs-section-block, .cs-kpi-card, .cs-table th, .cs-table td,
   .cs-code-block, .contact-link, .btn-nav, .focus-item, .about-fact,
-  .stage-card, .pipeline-block, .btn-secondary, .theme-toggle {
+  .stage-card, .pipeline-block, .btn-secondary, .theme-toggle,
+  .faq-item, .form-field, .form-actions, .inquiry-privacy, .inquiry-status,
+  .form-field input, .form-field select, .form-field textarea,
+  .arch-card, .arch-card-info {
     transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
   }
 
@@ -135,7 +138,7 @@
     letter-spacing: 0.5px; margin-top: 2px;
   }
 
-  .nav-links { display: flex; gap: 32px; list-style: none; align-items: center; }
+  .nav-links { display: flex; gap: 26px; list-style: none; align-items: center; }
   .nav-links a {
     color: var(--text-secondary); text-decoration: none;
     font-size: 14px; font-weight: 500; transition: color 0.2s ease;
@@ -225,10 +228,17 @@
     background: transparent; color: var(--text-primary);
     border: 1px solid var(--border); padding: 14px 28px;
     font-size: 15px; font-weight: 500; text-decoration: none;
-    transition: all 0.2s; display: inline-flex; align-items: center; justify-content: center;
+    transition: all 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
     border-radius: 2px; cursor: pointer;
   }
   .btn-secondary:hover { border-color: var(--text-secondary); background: var(--bg-surface); }
+  .btn-secondary.accent-border {
+    border-color: var(--accent-cyan);
+    color: var(--accent-cyan);
+  }
+  .btn-secondary.accent-border:hover {
+    background: var(--accent-cyan-dim);
+  }
 
   .hero-stats {
     display: grid; grid-template-columns: repeat(4, 1fr);
@@ -469,6 +479,257 @@
   }
   .cs-mermaid svg { max-width: 100%; height: auto; }
 
+  /* ===== ARCHITECTURE PAGE ===== */
+  .arch-container { max-width: 1280px; margin: 0 auto; padding: 140px 32px 100px; }
+  .arch-header { margin-bottom: 60px; }
+  .arch-header h1 { font-size: 48px; font-weight: 700; line-height: 1.1; letter-spacing: -1.5px; margin-bottom: 24px; }
+  .arch-header p { font-size: 18px; color: var(--text-secondary); line-height: 1.7; max-width: 800px; }
+
+  .arch-list { display: flex; flex-direction: column; gap: 48px; }
+  .arch-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+  }
+  .arch-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent);
+    opacity: 0.6;
+    z-index: 2;
+  }
+  .arch-card-head {
+    padding: 28px 32px;
+    border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: flex-start;
+    gap: 24px; flex-wrap: wrap;
+  }
+  .arch-card-meta {
+    font-family: var(--font-mono); font-size: 12px; color: var(--accent-cyan);
+    text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px;
+  }
+  .arch-card-title { font-size: 22px; font-weight: 700; color: var(--text-primary); line-height: 1.3; }
+  .arch-card-sub { font-size: 14px; color: var(--text-secondary); margin-top: 6px; line-height: 1.5; }
+
+  .arch-zoom-btn {
+    background: transparent;
+    border: 1px solid var(--border-hover);
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    padding: 10px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+  .arch-zoom-btn:hover {
+    border-color: var(--accent-cyan);
+    color: var(--accent-cyan);
+    background: var(--accent-cyan-dim);
+  }
+
+  .arch-img-wrap {
+    padding: 24px;
+    background: var(--bg);
+    cursor: zoom-in;
+    position: relative;
+  }
+  .arch-img-wrap img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+  }
+
+  .arch-card-info {
+    padding: 24px 32px;
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    background: var(--bg-surface);
+  }
+  .arch-info-item h4 {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+  .arch-info-item p {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.55;
+  }
+
+  /* Lightbox */
+  .arch-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: rgba(0, 0, 0, 0.92);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 32px;
+    backdrop-filter: blur(8px);
+  }
+  .arch-lightbox.open { display: flex; }
+  .arch-lightbox img {
+    max-width: 96vw;
+    max-height: 88vh;
+    object-fit: contain;
+    border-radius: 6px;
+    box-shadow: 0 20px 80px rgba(0,0,0,0.8);
+    background: #fff;
+  }
+  .arch-lightbox-close {
+    position: absolute;
+    top: 24px; right: 24px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-hover);
+    color: var(--text-primary);
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    font-size: 22px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+  }
+  .arch-lightbox-close:hover {
+    border-color: var(--accent-cyan);
+    color: var(--accent-cyan);
+  }
+
+  /* ===== CONSULTANCY PAGE ===== */
+  .consultancy-container { max-width: 1100px; margin: 0 auto; padding: 140px 32px 100px; }
+
+  .consultancy-hero { margin-bottom: 80px; }
+  .consultancy-hero .section-eyebrow { margin-bottom: 16px; }
+  .consultancy-hero h1 {
+    font-size: 48px; font-weight: 700; line-height: 1.1;
+    letter-spacing: -1.5px; margin-bottom: 24px; max-width: 820px;
+  }
+  .consultancy-hero h1 .accent { color: var(--accent-cyan); }
+  .consultancy-hero p {
+    font-size: 18px; color: var(--text-secondary);
+    line-height: 1.7; max-width: 720px; margin-bottom: 32px;
+  }
+  .consultancy-hero p strong { color: var(--text-primary); font-weight: 600; }
+  .consultancy-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+
+  .faq-block { margin-bottom: 80px; }
+  .faq-list {
+    border-top: 1px solid var(--border);
+    border-left: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .faq-item {
+    padding: 32px;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-surface);
+  }
+  .faq-item:hover { background: var(--bg-card); }
+  .faq-q {
+    font-size: 16px; font-weight: 600; color: var(--text-primary);
+    line-height: 1.4; margin-bottom: 12px;
+    display: flex; align-items: flex-start; gap: 10px;
+  }
+  .faq-q::before {
+    content: 'Q';
+    font-family: var(--font-mono); font-size: 12px; font-weight: 700;
+    color: var(--accent-cyan); flex-shrink: 0; margin-top: 2px;
+  }
+  .faq-a {
+    font-size: 14px; color: var(--text-secondary);
+    line-height: 1.65; padding-left: 22px;
+  }
+
+  .inquiry-block { margin-bottom: 60px; }
+  .inquiry-form {
+    border-top: 1px solid var(--border);
+    border-left: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--bg-surface);
+  }
+  .form-field {
+    padding: 24px 28px;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .form-field.full { grid-column: 1 / -1; }
+  .form-field label {
+    font-family: var(--font-mono); font-size: 11px;
+    color: var(--text-muted); text-transform: uppercase;
+    letter-spacing: 1px; font-weight: 600;
+  }
+  .form-field input,
+  .form-field select,
+  .form-field textarea {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    padding: 12px 14px;
+    border-radius: 2px;
+    transition: border-color 0.2s ease;
+    outline: none;
+  }
+  .form-field input::placeholder,
+  .form-field textarea::placeholder { color: var(--text-muted); }
+  .form-field input:focus,
+  .form-field select:focus,
+  .form-field textarea:focus { border-color: var(--accent-cyan); }
+  .form-field textarea { resize: vertical; min-height: 130px; line-height: 1.6; }
+  .form-field select { cursor: pointer; }
+
+  .form-actions {
+    grid-column: 1 / -1;
+    padding: 28px;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 24px; flex-wrap: wrap;
+    background: var(--bg-surface);
+  }
+  .form-note {
+    font-family: var(--font-mono); font-size: 11px;
+    color: var(--text-muted); line-height: 1.6; max-width: 480px;
+  }
+  .form-note strong { color: var(--cs-tag-risk); }
+  [data-theme="light"] .form-note strong { color: #d32f2f; }
+
+  .inquiry-privacy {
+    font-family: var(--font-mono); font-size: 11px;
+    color: var(--text-muted); line-height: 1.6;
+    padding: 20px 28px; border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    grid-column: 1 / -1;
+  }
+
+  .inquiry-status {
+    grid-column: 1 / -1;
+    padding: 20px 28px;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    font-family: var(--font-mono); font-size: 12px;
+    color: var(--accent-cyan); display: none;
+  }
+  .inquiry-status.show { display: block; }
+  .inquiry-status.error { color: var(--cs-tag-risk); }
+  [data-theme="light"] .inquiry-status.error { color: #d32f2f; }
+
   @media (max-width: 1024px) {
     .hero-title { font-size: 48px; }
     .hero-stats { grid-template-columns: repeat(2, 1fr); }
@@ -486,6 +747,7 @@
     .menu-toggle { display: block; }
     .cs-title { font-size: 36px; }
     .cs-kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .arch-card-info { grid-template-columns: 1fr 1fr; }
   }
 
   @media (max-width: 768px) {
@@ -502,6 +764,19 @@
     .cs-section-block { padding: 20px; }
     .cs-table { font-size: 11px; }
     .cs-table th, .cs-table td { padding: 8px 10px; }
+
+    .consultancy-hero h1 { font-size: 32px; }
+    .faq-list, .inquiry-form { grid-template-columns: 1fr; }
+    .consultancy-container { padding: 110px 20px 80px; }
+    .faq-item { padding: 24px 20px; }
+    .form-field { padding: 20px 18px; }
+    .form-actions { padding: 22px 18px; flex-direction: column; align-items: flex-start; }
+
+    .arch-container { padding: 110px 20px 80px; }
+    .arch-header h1 { font-size: 32px; }
+    .arch-card-head { padding: 20px; }
+    .arch-img-wrap { padding: 12px; }
+    .arch-card-info { grid-template-columns: 1fr; padding: 20px; }
   }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
@@ -534,6 +809,8 @@
     <ul class="nav-links">
       <li><a onclick="showPage('home')" class="active" id="nav-home">Home</a></li>
       <li><a onclick="showPage('about')" id="nav-about">About</a></li>
+      <li><a onclick="showPage('architecture')" id="nav-arch">Architecture</a></li>
+      <li><a onclick="showPage('consultancy')" id="nav-consultancy">Consultancy</a></li>
       <li><a onclick="showPage('home'); scrollToSection('experience')" id="nav-exp">Experience</a></li>
       <li><a onclick="showPage('home'); scrollToSection('projects')" id="nav-proj">Projects</a></li>
     </ul>
@@ -583,6 +860,10 @@
 
         <div class="hero-actions">
           <a onclick="document.getElementById('projects').scrollIntoView({behavior: 'smooth'})" class="btn-primary">View Infrastructure Case Studies</a>
+          <a onclick="showPage('architecture')" class="btn-secondary accent-border">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            Architecture
+          </a>
           <a href="https://raw.githubusercontent.com/tripathicle/shubham-portfolio/main/Shubham_tripathi_Resume.pdf" class="btn-secondary" target="_blank">Download Resume</a>
         </div>
 
@@ -884,6 +1165,362 @@
   </div>
 </div>
 
+<!-- ARCHITECTURE -->
+<div id="page-architecture" class="page-view">
+  <div class="arch-container">
+    <div class="back-btn" onclick="showPage('home')">← Back to Home</div>
+
+    <div class="arch-header">
+      <div class="section-eyebrow">ARCHITECTURE DIAGRAMS / 05</div>
+      <h1>Enterprise Azure Hub-and-Spoke & Microservices Reference Architectures</h1>
+      <p>
+        Detailed reference architecture diagrams covering zero-trust Hub-Spoke network topologies, monolithic and microservices patterns, AKS + API Management, managed PaaS serverless patterns, and containerized frontend deployments with private endpoint connectivity. Click any diagram to open it in full-screen zoom.
+      </p>
+    </div>
+
+    <div class="arch-list">
+
+      <!-- ARCH 1: Monolithic 1 -->
+      <div class="arch-card">
+        <div class="arch-card-head">
+          <div>
+            <div class="arch-card-meta">ARCHITECTURE 01 · HUB-SPOKE · MONOLITHIC</div>
+            <div class="arch-card-title">Enterprise Azure Hub-and-Spoke: Monolithic Architecture (Part 1)</div>
+            <div class="arch-card-sub">Secure Hub-Spoke Topology with Centralized Egress & Governance</div>
+          </div>
+          <button class="arch-zoom-btn" onclick="openLightbox('https://raw.githubusercontent.com/tripathicle/tripathicle/main/monolithic-1.png')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+            Zoom Diagram
+          </button>
+        </div>
+        <div class="arch-img-wrap" onclick="openLightbox('https://raw.githubusercontent.com/tripathicle/tripathicle/main/monolithic-1.png')">
+          <img src="https://raw.githubusercontent.com/tripathicle/tripathicle/main/monolithic-1.png" alt="Enterprise Azure Hub-and-Spoke: Monolithic Architecture (Part 1)" loading="lazy">
+        </div>
+        <div class="arch-card-info">
+          <div class="arch-info-item">
+            <h4>Network Topology</h4>
+            <p>Hub-and-Spoke VNet architecture with centralized Azure Firewall, Bastion, VPN/ExpressRoute Gateway, and Private DNS zones.</p>
+          </div>
+          <div class="arch-info-item">
+            <h4>Ingress & Security</h4>
+            <p>Application Gateway WAF_v2 for public HTTPS ingress, TLS termination, and OWASP 3.2 protection with DDoS Protection Plans.</p>
+          </div>
+          <div class="arch-info-item">
+            <h4>Workloads</h4>
+            <p>Monolithic application tiers deployed on VMs/VMSS with Private Endpoints to Storage, SQL, Redis, and Key Vault.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ARCH 2: Monolithic 2 -->
+      <div class="arch-card">
+        <div class="arch-card-head">
+          <div>
+            <div class="arch-card-meta">ARCHITECTURE 02 · HUB-SPOKE · MONOLITHIC</div>
+            <div class="arch-card-title">Enterprise Azure Hub-and-Spoke: Monolithic Architecture (Part 2)</div>
+            <div class="arch-card-sub">Extended Monolithic Topology — Data, Security & Operations Flow</div>
+          </div>
+          <button class="arch-zoom-btn" onclick="openLightbox('https://raw.githubusercontent.com/tripathicle/tripathicle/main/monolithic-2.png')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+            Zoom Diagram
+          </button>
+        </div>
+        <div class="arch-img-wrap" onclick="openLightbox('https://raw.githubusercontent.com/tripathicle/tripathicle/main/monolithic-2.png')">
+          <img src="https://raw.githubusercontent.com/tripathicle/tripathicle/main/monolithic-2.png" alt="Enterprise Azure Hub-and-Spoke: Monolithic Architecture (Part 2)" loading="lazy">
+        </div>
+        <div class="arch-card-info">
+          <div class="arch-info-item">
+            <h4>Extended Topology</h4>
+            <p>Second view of the monolithic Hub-Spoke deployment detailing data-tier isolation and cross-subnet traffic control.</p>
+          </div>
+          <div class="arch-info-item">
+            <h4>Security & Governance</h4>
+            <p>NSG segmentation, forced tunneling through Azure Firewall, and centralized policy enforcement at the management group level.</p>
+          </div>
+          <div class="arch-info-item">
+            <h4>Operations</h4>
+            <p>Monitoring, backup, and DR integration using Log Analytics, Recovery Services Vault, and private endpoint connectivity.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ARCH 3: Microservices -->
+      <div class="arch-card">
+        <div class="arch-card-head">
+          <div>
+            <div class="arch-card-meta">ARCHITECTURE 03 · AKS + APIM · MICROSERVICES</div>
+            <div class="arch-card-title">Enterprise Azure Hub-and-Spoke: Microservices Architecture (AKS + API Management)</div>
+            <div class="arch-card-sub">Containerized Microservices Pattern</div>
+          </div>
+          <button class="arch-zoom-btn" onclick="openLightbox('https://raw.githubusercontent.com/tripathicle/tripathicle/main/Microservices%20Architecture.png')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+            Zoom Diagram
+          </button>
+        </div>
+        <div class="arch-img-wrap" onclick="openLightbox('https://raw.githubusercontent.com/tripathicle/tripathicle/main/Microservices%20Architecture.png')">
+          <img src="https://raw.githubusercontent.com/tripathicle/tripathicle/main/Microservices%20Architecture.png" alt="Enterprise Azure Hub-and-Spoke: Microservices Architecture (AKS + API Management)" loading="lazy">
+        </div>
+        <div class="arch-card-info">
+          <div class="arch-info-item">
+            <h4>Hub & Spoke</h4>
+            <p>Hub VNet (10.0.0.0/16) with App Gateway WAF_v2, Azure Firewall Standard forced egress, Bastion, GatewaySubnet, and DDoS Protection.</p>
+          </div>
+          <div class="arch-info-item">
+            <h4>AKS Microservices</h4>
+            <p>Spoke VNet (10.10.0.0/16) with APIM Internal Mode and AKS pods: frontend, auth, payment, order, notification services.</p>
+          </div>
+          <div class="arch-info-item">
+            <h4>Shared Services</h4>
+            <p>Private endpoints to Storage, PostgreSQL, Redis, and Key Vault; shared governance with Cost Management, Azure Monitor, Log Analytics, and Recovery Vault.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ARCH 4: PaaS Services -->
+      <div class="arch-card">
+        <div class="arch-card-head">
+          <div>
+            <div class="arch-card-meta">ARCHITECTURE 04 · MANAGED PAAS · SERVERLESS</div>
+            <div class="arch-card-title">Enterprise Azure Hub-and-Spoke: Managed PaaS Architecture (App Service + Container Apps)</div>
+            <div class="arch-card-sub">Serverless / Managed PaaS Pattern</div>
+          </div>
+          <button class="arch-zoom-btn" onclick="openLightbox('https://raw.githubusercontent.com/tripathicle/tripathicle/main/Pass%20Services%20%20architecture.png')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+            Zoom Diagram
+          </button>
+        </div>
+        <div class="arch-img-wrap" onclick="openLightbox('https://raw.githubusercontent.com/tripathicle/tripathicle/main/Pass%20Services%20%20architecture.png')">
+          <img src="https://raw.githubusercontent.com/tripathicle/tripathicle/main/Pass%20Services%20%20architecture.png" alt="Enterprise Azure Hub-and-Spoke: Managed PaaS Architecture (App Service + Container Apps)" loading="lazy">
+        </div>
+        <div class="arch-card-info">
+          <div class="arch-info-item">
+            <h4>Hub Connectivity</h4>
+            <p>Private Link from external edge to App Gateway WAF_v2, Azure Firewall Standard forced egress (0.0.0.0/0), Bastion, GatewaySubnet, and Private DNS zones.</p>
+          </div>
+          <div class="arch-info-item">
+            <h4>Spoke Workloads</h4>
+            <p>APIM Internal Mode, Frontend Tier (Azure App Service / Static Web Apps), and Backend Tier (Azure App Service / Container Apps) in 10.10.0.0/16.</p>
+          </div>
+          <div class="arch-info-item">
+            <h4>Data & Security</h4>
+            <p>Private Endpoints to Storage Accounts, PostgreSQL, Azure Cache for Redis, and Key Vault. Bidirectional VNet peering for low-latency high bandwidth.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ARCH 5: Frontend AKS -->
+      <div class="arch-card">
+        <div class="arch-card-head">
+          <div>
+            <div class="arch-card-meta">ARCHITECTURE 05 · AKS + APIM · REACT SPA</div>
+            <div class="arch-card-title">Frontend Deployment in Enterprise Microservices on Azure (AKS + APIM)</div>
+            <div class="arch-card-sub">React SPA Containerized & Static Web Apps Routing Flow</div>
+          </div>
+          <button class="arch-zoom-btn" onclick="openLightbox('https://raw.githubusercontent.com/tripathicle/tripathicle/main/frontend%20aks%20deployment%20architecture.png')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+            Zoom Diagram
+          </button>
+        </div>
+        <div class="arch-img-wrap" onclick="openLightbox('https://raw.githubusercontent.com/tripathicle/tripathicle/main/frontend%20aks%20deployment%20architecture.png')">
+          <img src="https://raw.githubusercontent.com/tripathicle/tripathicle/main/frontend%20aks%20deployment%20architecture.png" alt="Frontend Deployment in Enterprise Microservices on Azure (AKS + APIM)" loading="lazy">
+        </div>
+        <div class="arch-card-info">
+          <div class="arch-info-item">
+            <h4>Network Topology</h4>
+            <p>Hub VNet (10.0.0.0/16) with App Gateway WAF_v2 (10.0.3.0/24) peered to spoke VNet (10.10.0.0/16).</p>
+          </div>
+          <div class="arch-info-item">
+            <h4>Ingress & Routing</h4>
+            <p>Azure Front Door + WAF → App Gateway WAF_v2 → NGINX Ingress Controller routing static UI and API paths.</p>
+          </div>
+          <div class="arch-info-item">
+            <h4>Workload & Security</h4>
+            <p>React + NGINX pods in AKS namespace, APIM Internal Mode for JWT validation, rate limiting, and private endpoints to ACR, PostgreSQL, Redis, and Key Vault.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="arch-lightbox" id="archLightbox" onclick="closeLightbox(event)">
+  <button class="arch-lightbox-close" onclick="closeLightbox(event)" aria-label="Close">✕</button>
+  <img id="archLightboxImg" src="" alt="Architecture Diagram Zoom">
+</div>
+
+<!-- CONSULTANCY -->
+<div id="page-consultancy" class="page-view">
+  <div class="consultancy-container">
+
+    <div class="consultancy-hero">
+      <div class="section-eyebrow">CONSULTANCY / FREELANCE ENGAGEMENTS</div>
+      <h1>Build. Modernize. <span class="accent">Automate.</span> Scale.</h1>
+      <p>
+        I provide <strong>freelance Azure Cloud, DevOps, Platform Engineering, Security, Active Directory, and AI automation consulting</strong> for Indian and international clients. Engagements are tailored to architecture quality, operational reliability, and practical delivery outcomes.
+      </p>
+      <div class="consultancy-actions">
+        <a href="#inquiry" class="btn-primary" onclick="scrollToInquiry(event)">Start a Project Inquiry</a>
+        <a onclick="showPage('home'); scrollToSection('projects')" class="btn-secondary">Review Portfolio Work</a>
+      </div>
+    </div>
+
+    <div class="faq-block">
+      <div class="section-eyebrow">SERVICES</div>
+      <h2 class="section-title" style="font-size: 32px; margin-bottom: 32px;">End-to-end consulting across cloud architecture and engineering delivery</h2>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <div class="faq-q">Azure Cloud Architecture and Consulting</div>
+          <div class="faq-a">Azure foundations, landing zones, networking, identity, RBAC, architecture decisions, governance controls, cost awareness, and reliability planning.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Cloud Migration and Business IT Onboarding</div>
+          <div class="faq-a">Azure onboarding for business workloads, migration planning from on-premises or legacy systems, application/database/server/file migration, DNS, SSL, backup, and monitoring setup.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">DevOps and Platform Engineering</div>
+          <div class="faq-a">Azure DevOps and GitHub Actions pipelines, Terraform/OpenTofu, CI/CD workflows, Docker and AKS patterns, reusable modules, golden paths, DevSecOps controls, and observability foundations.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Microsoft Active Directory and IT Automation</div>
+          <div class="faq-a">On-premises AD DS consulting for domain controllers, domain and forest architecture, OUs, GPOs, PowerShell automation, replication health, and DNS. Hybrid identity with Microsoft Entra ID is addressed separately from AD DS domain services.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Cloud Security, Governance and Reliability</div>
+          <div class="faq-a">Azure security posture reviews, Defender for Cloud alignment, BCDR planning, backup strategies, monitoring and incident response design, governance policy baselines, and cost optimization controls.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">AI Agents and Intelligent Business Automation</div>
+          <div class="faq-a">RAG and knowledge assistant architecture, document processing and ticket triage workflows, Azure AI Foundry foundations, enterprise integrations, evaluation loops, human approval gates, and responsible deployment controls.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">IT Architecture and Technical Advisory</div>
+          <div class="faq-a">Current-state assessments, HLD/LLD deliverables, modernization roadmaps, technology selection, engineering standards, and technical mentoring for internal teams.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Engagement models</div>
+          <div class="faq-a">Project-based consulting · Part-time consulting · Ongoing technical partnership · Architecture advisory</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-block">
+      <div class="section-eyebrow">DELIVERY PROCESS</div>
+      <h2 class="section-title" style="font-size: 32px; margin-bottom: 32px;">A clear, four-step engagement path</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <div class="faq-q"><span style="font-family: var(--font-mono); color: var(--accent-cyan);">01</span> Discover and assess</div>
+          <div class="faq-a">Understand business objectives, current architecture, delivery constraints, and risk profile.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q"><span style="font-family: var(--font-mono); color: var(--accent-cyan);">02</span> Design and plan</div>
+          <div class="faq-a">Define target architecture, implementation approach, priorities, and governance checkpoints.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q"><span style="font-family: var(--font-mono); color: var(--accent-cyan);">03</span> Implement and validate</div>
+          <div class="faq-a">Execute scoped work, validate technical outcomes, and document operational considerations.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q"><span style="font-family: var(--font-mono); color: var(--accent-cyan);">04</span> Handover and support</div>
+          <div class="faq-a">Share documentation and walkthroughs, then support your team through adoption and follow-up refinements.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-block">
+      <div class="section-eyebrow">FAQ</div>
+      <h2 class="section-title" style="font-size: 32px; margin-bottom: 32px;">Common questions before starting an engagement</h2>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <div class="faq-q">Do you work remotely and with international clients?</div>
+          <div class="faq-a">Yes. Consulting is delivered remotely for clients in India and internationally, with communication and documentation aligned to agreed working methods.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">How is project scope defined?</div>
+          <div class="faq-a">Scope is defined through a discovery conversation and then documented with boundaries, assumptions, deliverables, and responsibilities.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">What deliverables should we expect?</div>
+          <div class="faq-a">Deliverables vary by engagement and can include architecture artifacts, implementation guidance, automation patterns, technical documentation, and handover sessions.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Who owns cloud and tooling access?</div>
+          <div class="faq-a">Client environments and access remain client-owned. Least-privilege access should be provisioned by the client for agreed consulting activities.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">What does the engagement process look like?</div>
+          <div class="faq-a">Typical flow is discovery, planning, implementation, and handover. A practical cadence is agreed based on priorities, dependencies, and stakeholder availability.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="inquiry-block" id="inquiry">
+      <div class="section-eyebrow">PROJECT INQUIRY</div>
+      <h2 class="section-title" style="font-size: 32px; margin-bottom: 16px;">Share your scope and delivery priorities</h2>
+      <p style="font-size: 16px; color: var(--text-secondary); line-height: 1.7; max-width: 720px; margin-bottom: 32px;">
+        Submit your inquiry through this form. Delivery is handled server-side and email notifications are sent when configuration is available. Please avoid sharing credentials or secrets in your message.
+      </p>
+
+      <form class="inquiry-form" id="inquiryForm" novalidate>
+        <div class="form-field">
+          <label for="inq-name">Name</label>
+          <input type="text" id="inq-name" name="name" placeholder="Your name" required>
+        </div>
+        <div class="form-field">
+          <label for="inq-email">Business email</label>
+          <input type="email" id="inq-email" name="email" placeholder="name@company.com" required>
+        </div>
+        <div class="form-field">
+          <label for="inq-company">Company</label>
+          <input type="text" id="inq-company" name="company" placeholder="Company name">
+        </div>
+        <div class="form-field">
+          <label for="inq-country">Country or region</label>
+          <input type="text" id="inq-country" name="country" placeholder="Country or region">
+        </div>
+        <div class="form-field full">
+          <label for="inq-service">Service of interest</label>
+          <select id="inq-service" name="service" required>
+            <option value="">Select a service</option>
+            <option>Azure Cloud Architecture and Consulting</option>
+            <option>Cloud Migration and Business IT Onboarding</option>
+            <option>DevOps and Platform Engineering</option>
+            <option>Microsoft Active Directory and IT Automation</option>
+            <option>Cloud Security, Governance and Reliability</option>
+            <option>AI Agents and Intelligent Business Automation</option>
+            <option>IT Architecture and Technical Advisory</option>
+          </select>
+        </div>
+        <div class="form-field full">
+          <label for="inq-desc">Project description</label>
+          <textarea id="inq-desc" name="description" placeholder="Business context, current setup, and what you want to achieve" required></textarea>
+        </div>
+        <div class="form-field full">
+          <label for="inq-timeline">Expected timeline</label>
+          <input type="text" id="inq-timeline" name="timeline" placeholder="Example: Discovery this month, implementation next quarter">
+        </div>
+
+        <div class="inquiry-status" id="inquiryStatus" aria-live="polite"></div>
+
+        <div class="form-actions">
+          <div class="form-note">
+            <strong>No credentials, passwords, access keys, or secrets</strong> should be shared through this form.
+          </div>
+          <button type="submit" class="btn-primary">Send Inquiry</button>
+        </div>
+
+        <div class="inquiry-privacy">
+          Privacy notice: your submission is used only to review your inquiry and respond by email.
+        </div>
+      </form>
+    </div>
+
+  </div>
+</div>
+
 <!-- INTENTRA -->
 <div id="page-case-intentra" class="page-view">
   <div class="case-study-container">
@@ -1088,7 +1725,7 @@
   </div>
 </div>
 
-<!-- SECRETS AUTOMATION (NEW) -->
+<!-- SECRETS AUTOMATION -->
 <div id="page-case-secrets" class="page-view">
   <div class="case-study-container">
     <div class="back-btn" onclick="showPage('home')">← Back to Home</div>
@@ -1612,6 +2249,8 @@ graph TD
 
     if (pageId === 'home') document.getElementById('nav-home').classList.add('active');
     if (pageId === 'about') document.getElementById('nav-about').classList.add('active');
+    if (pageId === 'architecture') document.getElementById('nav-arch').classList.add('active');
+    if (pageId === 'consultancy') document.getElementById('nav-consultancy').classList.add('active');
 
     document.querySelector('.nav-links').classList.remove('open');
 
@@ -1636,6 +2275,36 @@ graph TD
       }
     }, 50);
   }
+
+  function scrollToInquiry(e) {
+    if (e) e.preventDefault();
+    const target = document.getElementById('inquiry');
+    if (target) {
+      const offset = 88;
+      const pos = target.getBoundingClientRect().top + window.pageYOffset - offset;
+      window.scrollTo({ top: pos, behavior: 'smooth' });
+    }
+  }
+
+  // Architecture Lightbox
+  function openLightbox(src) {
+    const lb = document.getElementById('archLightbox');
+    const img = document.getElementById('archLightboxImg');
+    img.src = src;
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox(e) {
+    if (e) e.stopPropagation();
+    const lb = document.getElementById('archLightbox');
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeLightbox();
+  });
 
   function toggleTheme() {
     const current = document.documentElement.getAttribute('data-theme') || 'dark';
@@ -1677,6 +2346,43 @@ graph TD
       });
     }
   }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const form = document.getElementById('inquiryForm');
+    const status = document.getElementById('inquiryStatus');
+    if (!form) return;
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      status.classList.remove('error');
+      status.classList.add('show');
+      status.textContent = 'Sending inquiry…';
+
+      const data = Object.fromEntries(new FormData(form).entries());
+
+      if (!data.name || !data.email || !data.service || !data.description) {
+        status.classList.add('error');
+        status.textContent = 'Please complete all required fields (Name, Business email, Service, Project description).';
+        return;
+      }
+
+      try {
+        const res = await fetch('/api/inquiry', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+
+        if (!res.ok) throw new Error('Request failed');
+
+        status.textContent = 'Inquiry received. You will be contacted by email shortly.';
+        form.reset();
+      } catch (err) {
+        status.classList.add('error');
+        status.textContent = 'Could not send inquiry right now. Please email tripathicle@gmail.com directly.';
+      }
+    });
+  });
 </script>
 
 </body>
